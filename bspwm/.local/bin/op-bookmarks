@@ -1,8 +1,0 @@
-#!/bin/bash
-set -e
-
-op-login
-
-FOLDER=$1
-
-op item get "bookmarks" --cache --format=json | jq ".fields[] | select(.section.label == \"$FOLDER\") | .value" | xargs

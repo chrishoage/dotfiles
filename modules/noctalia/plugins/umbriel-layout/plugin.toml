@@ -1,0 +1,16 @@
+# Shows the umbriel layout of the active workspace on this bar's monitor.
+# Click cycles it (same as Mod+Shift+M).
+id = "chris/umbriel-layout"
+name = "Umbriel Layout"
+version = "1.0.0"
+plugin_api = 54   # compositor-subscribe (noctalia 5.6.0)
+author = "chris"
+license = "MIT"
+icon = "layout-board-split"
+description = "Icon for the active umbriel workspace layout; click to cycle."
+tags = ["umbriel", "layout"]
+dependencies = ["umbriel"]
+
+[[widget]]
+id = "layout"
+entry = "widget.luau"

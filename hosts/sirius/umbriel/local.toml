@@ -1,0 +1,55 @@
+# ==============================================================================
+[general]
+autostart = [
+  "noctalia",
+  "1password --silent",
+  "/home/chris/.config/umbriel/scripts/autostart.sh",
+]
+
+# ==============================================================================
+# Outputs. Lenovo left (portrait), LG right.
+[output.DP-2] # Lenovo Group Limited G24qe-20
+mode = "2560x1440@99.901"
+scale = 1.1
+transform = "90"
+position = [0, 0]
+vrr = "fullscreen"
+layout.scrolling.default_extent_fraction = 1.0   # full-width columns on the portrait screen
+
+[output.DP-1] # LG Electronics LG ULTRAGEAR+
+mode = "3840x2160@144.050"
+scale = 1.2
+position = [1309, 300]   # flush against the Lenovo (1440/1.1 = 1309 wide)
+vrr = "fullscreen"
+focus_at_startup = true
+
+# ==============================================================================
+# Named workspaces on the Lenovo.
+[[workspace]]
+name = "monitoring"
+output = "DP-2"
+
+[[workspace]]
+name = "music"
+output = "DP-2"
+layout.mode = "scrolling"
+
+[[window_rule]]
+match.app_id = "^feishin$"
+default_workspace = "music"
+
+# ==============================================================================
+# BDN9 macropad and desk audio.
+[keybinds]
+# BDN9 layer 1 bottom-right (F16 arrives as XF86Launch7): power menu
+"XF86Launch7" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"F13" = { action = "spawn pa-switch alsa_output.pci-0000_03_00.1.hdmi-stereo alsa_output.usb-Vanatoo_Vanatoo_T0P_CTUA170405-00.analog-stereo", repeat = false }
+# Theseus75 F17 (arrives as XF86Launch8): hold to transcribe. Handy only has a
+# toggle, so press and release both send it.
+"XF86Launch8" = { action = "spawn handy --toggle-post-process", release = "spawn handy --toggle-post-process", repeat = false }
+"XF86Launch1" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Ctrl+XF86Launch1" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"Alt+XF86Launch1" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+
+[layout]
+mode = "dwindle"

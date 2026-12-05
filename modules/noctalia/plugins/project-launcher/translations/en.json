@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "roots": {
+      "label": "Project roots",
+      "description": "Home-relative directories to scan (e.g. 'projects', 'dotfiles'). Each root and its descendant dirs become candidates; git repos are listed as single entries. Absolute paths and paths containing '..' are ignored."
+    },
+    "ignore_dirs": {
+      "label": "Ignored directory names",
+      "description": "Directory names pruned during the scan (never descended into, never listed)."
+    },
+    "skip_hidden": {
+      "label": "Skip hidden directories",
+      "description": "Prune dot-directories (e.g. .git, .github) during the scan."
+    },
+    "max_depth": {
+      "label": "Max scan depth",
+      "description": "Backstop on how deep the scan descends below each root."
+    },
+    "top_n": {
+      "label": "Empty-query results",
+      "description": "How many recently-used projects to show when no query is typed."
+    },
+    "launch_template": {
+      "label": "Launch template",
+      "description": "Shell command run via 'sh -lc'. The selected project path arrives as \"$1\" (home-relative)."
+    }
+  }
+}

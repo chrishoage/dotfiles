@@ -1,0 +1,12 @@
+# Toggles the default sink between $1 and $2 and moves playing streams with it.
+current=$(pactl get-default-sink)
+if [ "$1" = "$current" ]; then
+  next=$2
+else
+  next=$1
+fi
+
+pactl set-default-sink "$next"
+pactl list short sink-inputs | while read -r id _; do
+  pactl move-sink-input "$id" "$next"
+done

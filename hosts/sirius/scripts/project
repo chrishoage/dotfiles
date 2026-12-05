@@ -1,0 +1,31 @@
+# Opens a project on the LG: Firefox, then VS Code and a terminal beside it.
+# Takes a path relative to $HOME, as noctalia's project launcher passes it.
+out=DP-1
+
+# umbriel always keeps an empty workspace at the bottom of each output.
+ws=$(umbriel workspaces --json | jq -r --arg o "$out" '
+  [.[] | select(.output == $o and .window_count == 0)] | max_by(.index) | .index')
+
+umbriel msg workspace-switch "$ws" --output "$out"
+sleep 0.5
+
+# Dwindle builds the layout from the open order:
+#   Firefox fills -> VS Code splits it side by side (50/50) ->
+#   ghostty splits VS Code's (taller-than-wide) half top/bottom (50/50).
+# Firefox is narrowed to 40% only after ghostty is placed; preserve_split keeps
+# the terminal under VS Code.
+firefox --new-window >/dev/null 2>&1 &
+sleep 1.5
+
+if [ -n "${1:-}" ]; then
+  code --new-window "$HOME/$1" >/dev/null 2>&1 &
+else
+  code --new-window >/dev/null 2>&1 &
+fi
+sleep 1.5
+
+ghostty --working-directory="${HOME}${1:+/$1}" >/dev/null 2>&1 &
+sleep 1
+
+umbriel msg window-focus-left
+umbriel msg window-set-primary-extent 0.4

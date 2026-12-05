@@ -1,4 +1,0 @@
-[submodule "znap"]
-	path = terminal/.znap
-	url = https://github.com/marlonrichert/zsh-snap.git
-	shallow = true

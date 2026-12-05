@@ -1,3 +1,0 @@
-#!/bin/bash
-
-shfmt -f . | grep -Ev '.zplug' | xargs shfmt -ci -kp -w

@@ -1,6 +1,0 @@
-#!/bin/bash
-
-if ! op whoami >/dev/null 2>&1; then
-  MY_OP_UUID=$(op account list --format=json | jq -r '.[] | select(.email == "iam@chrishoage.com") | .user_uuid')
-  op signin --account $MY_OP_UUID >/dev/null 2>&1
-fi

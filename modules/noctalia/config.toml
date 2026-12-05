@@ -1,0 +1,118 @@
+[theme]
+mode    = "dark"
+source  = "builtin"
+builtin = "Ayu"
+
+# Apps recoloured from the theme.
+[theme.templates]
+builtin_ids   = ["gtk3", "gtk4", "kcolorscheme", "qt"]
+community_ids = ["claude-code", "feishin", "papirus-icons", "bat", "fzf"]
+
+# [plugins]: generated plugins.toml (dotfiles.noctalia.plugins).
+
+# ==============================================================================
+# Top bar; the Lenovo gets a slimmer variant below.
+[bar]
+order = ["main"]
+
+[bar.main]
+position = "top"
+thickness       = 40      # default 34
+margin_ends     = 0       # full width
+padding         = 12
+widget_spacing  = 8       # default 6
+capsule         = true    # each widget on its own pill
+capsule_padding = 10      # default 6
+radius          = 0       # square, edge to edge
+concave_edge_corners = false
+start  = ["launcher", "workspaces", "layout", "active_window"]
+center = ["media"]
+end    = ["clipboard", "net", "cpu", "ram", "disk", "volume", "control-center",
+          "caffeine", "clock", "tray", "notifications", "session"]
+
+[bar.main.monitor.lenovo]   # slimmer right side
+match = "DP-2"
+end   = ["clipboard", "notifications", "control-center", "tray", "caffeine", "session"]
+
+[bar.main.monitor.dyton]    # laptop panel: no center, battery
+match  = "eDP-1"
+start  = ["launcher", "workspaces", "layout", "active_window", "media"]
+center = []
+end    = ["clipboard", "net", "cpu", "ram", "disk", "volume",
+          "control-center", "caffeine", "clock", "battery", "tray", "notifications", "session"]
+
+[widget.workspaces]
+show_labels = true
+labels_only_when_occupied = true   # index always, name only when occupied
+hide_when_empty = true
+label_source = "name"
+max_label_chars = 2
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+
+[widget.net]
+type = "sysmon"
+stat = "net_rx"
+network_speed_compact = true
+
+# ==============================================================================
+# Idle: monitors off 5 min, lock 10 min, lock+suspend 30 min.
+[idle.behavior.screen-off]
+timeout = 300
+action  = "screen_off"
+enabled = true
+
+[idle.behavior.lock]
+timeout = 600
+action  = "lock"
+enabled = true
+
+[idle.behavior.suspend]
+timeout = 1800
+action  = "lock_and_suspend"
+enabled = true
+
+# ==============================================================================
+[audio]
+enable_notification_sounds = false
+
+# noctalia is the polkit agent.
+[shell]
+polkit_agent = true
+
+# Captures only copy; the Shift+Print binds in umbriel add --save-to-file.
+[shell.screenshot]
+save_to_file = false
+directory    = "~/Pictures/Screenshots"
+
+# Weather: auto location, Fahrenheit.
+[location]
+auto_locate = true
+
+[weather]
+enabled = true
+unit    = "imperial"
+
+[lockscreen]
+transition = ["fade"]
+transition_duration = 500
+
+# "h:mm AP • ddd d"
+[widget.clock]
+format = "{:%-I:%M %p} • {:%a %-d}"
+tooltip_format = "{:%A, %B %-d, %Y}"
+
+# Umbriel layout icon (plugin ~/.local/share/noctalia/plugins/umbriel-layout)
+[widget.layout]
+type = "chris/umbriel-layout:layout"

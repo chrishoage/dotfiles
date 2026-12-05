@@ -1,2 +1,0 @@
-# git
-alias g="git"

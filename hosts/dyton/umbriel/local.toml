@@ -1,0 +1,33 @@
+[general]
+autostart = [
+  "noctalia",
+  "1password --silent",
+]
+
+# ==============================================================================
+# UHD 620: disables blur and the heavy animations (window open and close,
+# overview). Workspace animations stay on.
+[appearance.blur]
+enabled = false
+
+[animation.windows_in]
+enabled = false
+
+[animation.windows_out]
+enabled = false
+
+[animation.overview]
+enabled = false
+
+# ==============================================================================
+# Touchpad: no tap to click, natural scrolling.
+[input.touchpad]
+tap = false
+natural_scroll = true
+
+[[window_rule]]
+match.app_id = ["^code$", "^firefox$"]
+default_scrolling_extent = 1.0
+
+[layout]
+mode = "scrolling"

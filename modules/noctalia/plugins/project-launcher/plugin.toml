@@ -1,0 +1,74 @@
+# Project Launcher - Noctalia v5 port of the DankMaterialShell "projectLauncher" plugin.
+#
+# Type `/p <query>` in the launcher (provider_prefix "/" + trigger word "p") to fuzzy-find a
+# project directory under the configured roots and open it with the launch template
+# (default: `project "$1"`, i.e. ~/.local/bin/project <home-relative path>).
+#
+# plugin_api = 24: argv-form noctalia.runAsync() (direct-argv) is the highest capability used.
+
+id = "chris/project-launcher"
+name = "Project Launcher"
+version = "1.0.0"
+plugin_api = 24
+author = "chris"
+license = "MIT"
+icon = "folder-open"
+description = "Fuzzy-find a project directory and open it with the project script."
+tags = ["launcher", "development", "productivity"]
+dependencies = ["bash", "find", "awk"]
+
+[[launcher_provider]]
+id = "projects"
+entry = "launcher.luau"
+# Trigger word. Combined with shell.launcher.provider_prefix ("/" by default) => "/p".
+# Override per user with [shell.launcher.providers."chris/project-launcher:projects"] prefix = "...".
+prefix = "p"
+glyph = "folder"
+include_in_global_search = false
+debounce_ms = 0
+
+[[setting]]
+key = "roots"
+type = "string_list"
+label_key = "settings.roots.label"
+description_key = "settings.roots.description"
+default = ["projects"]
+
+[[setting]]
+key = "ignore_dirs"
+type = "string_list"
+label_key = "settings.ignore_dirs.label"
+description_key = "settings.ignore_dirs.description"
+default = ["node_modules", ".cache", "target", ".venv", "dist", "build", "vendor"]
+
+[[setting]]
+key = "skip_hidden"
+type = "bool"
+label_key = "settings.skip_hidden.label"
+description_key = "settings.skip_hidden.description"
+default = true
+
+[[setting]]
+key = "max_depth"
+type = "int"
+label_key = "settings.max_depth.label"
+description_key = "settings.max_depth.description"
+default = 8
+min = 1
+max = 12
+
+[[setting]]
+key = "top_n"
+type = "int"
+label_key = "settings.top_n.label"
+description_key = "settings.top_n.description"
+default = 15
+min = 1
+max = 50
+
+[[setting]]
+key = "launch_template"
+type = "string"
+label_key = "settings.launch_template.label"
+description_key = "settings.launch_template.description"
+default = "project \"$1\""
