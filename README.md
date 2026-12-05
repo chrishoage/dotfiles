@@ -4,9 +4,10 @@ Home Manager modules. Exports modules only; a consuming flake supplies `pkgs` an
 
 | Module | Imports |
 | --- | --- |
-| `homeManagerModules.default` | fish, git, CLI, vim, agents base; every home incl. macOS |
+| `homeManagerModules.default` | shell, git, CLI, vim, agents base; every home incl. macOS |
 | `homeManagerModules.desktop` | Linux graphical session: umbriel, noctalia, ghostty, mpv, theme, xdg, session, scripts, firefox, apps |
 | `homeManagerModules.<host>` | Per-host extras (`sirius`, `dyton`) |
+| `homeManagerModules.shell` | fish, prompt, zoxide, fzf, direnv, for homes that skip `default`; `l`/`la` need `eza` |
 | `homeManagerModules.agents` | Claude Code + Codex packages and statusline; consumer adds skills, rules, MCP |
 
 Consumer sets `home.username`, `home.homeDirectory`, `home.stateVersion`, allows unfree `vscode` and `delimitMate`, and should make `nixpkgs` follow its own:

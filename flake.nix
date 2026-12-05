@@ -29,6 +29,8 @@
         desktop = ./home/desktop.nix;
         sirius = ./hosts/sirius;
         dyton = ./hosts/dyton;
+        # fish, prompt, zoxide, fzf, direnv; also in default. l/la need eza (cli).
+        shell = ./modules/shell;
         # In default too; key dedups when imported both ways.
         agents = {
           key = "github:chrishoage/dotfiles#agents";

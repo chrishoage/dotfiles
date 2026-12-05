@@ -26,7 +26,7 @@
   };
 
   imports = [
-    ../modules/fish
+    ../modules/shell
     ../modules/git
     (import ../modules/cli { inherit inputs; })
     ../modules/vim
