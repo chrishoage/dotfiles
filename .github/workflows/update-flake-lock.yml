@@ -1,0 +1,45 @@
+name: Update flake.lock
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Nightly, 02:17 Pacific (PST).
+    - cron: "17 10 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: cachix/install-nix-action@v31
+      - name: Update inputs
+        run: nix flake update 2>&1 | tee update.log
+      # Evaluates every home; builds nothing.
+      - name: Evaluate
+        run: nix flake check --no-build
+      - name: Commit and push
+        run: |
+          if git diff --quiet -- flake.lock; then
+            echo "flake.lock unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "flake.lock: update"
+            echo
+            grep -v '^warning:' update.log || true
+          } > message.txt
+          git commit --file message.txt -- flake.lock
+          git push
