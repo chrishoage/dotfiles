@@ -14,7 +14,7 @@ in
     })
     pkgs.amdgpu_top
     pkgs.radeontop
-    pkgs.nvtopPackages.amd
+    pkgs.nvtop
     pkgs.cameractrls-gtk4
     pkgs.video-trimmer
   ];

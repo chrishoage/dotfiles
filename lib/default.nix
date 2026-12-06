@@ -1,4 +1,4 @@
-# Home builder: pkgs with the unfree allowlist, overlay, identity, default module.
+# Home builder: pkgs with the unfree allowlist, identity, default module.
 { inputs }:
 let
   inherit (inputs.nixpkgs) lib;
@@ -19,7 +19,6 @@ in
       pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) unfree;
-        overlays = [ (import ./overlay.nix) ];
       };
       modules = [
         inputs.self.homeManagerModules.default

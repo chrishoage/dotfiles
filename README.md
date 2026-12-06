@@ -4,7 +4,7 @@ Home Manager config, standalone (no NixOS module): `just switch` activates a hom
 
 ## Homes
 
-`homeConfigurations."chris@<hostname>"`, built by `mkHome` (`lib/default.nix`): system, username, optional homeDirectory, stateVersion, checkout, modules. Adds the unfree allowlist (`lib/unfree.nix`), overlay (`lib/overlay.nix`) and `homeManagerModules.default`.
+`homeConfigurations."chris@<hostname>"`, built by `mkHome` (`lib/default.nix`): system, username, optional homeDirectory, stateVersion, checkout, modules. Adds the unfree allowlist (`lib/unfree.nix`) and `homeManagerModules.default`.
 
 | Home | Modules |
 | --- | --- |
