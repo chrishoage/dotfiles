@@ -16,16 +16,16 @@ let
   skillsDir = ./skills;
   agentsDir = ./subagents;
   dirs = dir: lib.attrNames (lib.filterAttrs (_: type: type == "directory") (builtins.readDir dir));
-  isSkill = dir: builtins.pathExists "${dir}/SKILL.md";
+  isSkill = dir: builtins.pathExists (dir + "/SKILL.md");
   # Skill name -> path under modules/agents.
   skills = lib.listToAttrs (
     lib.concatMap (
       name:
-      if isSkill "${skillsDir}/${name}" then
+      if isSkill (skillsDir + "/${name}") then
         [ (lib.nameValuePair name "skills/${name}") ]
       else
         map (skill: lib.nameValuePair "${name}__${skill}" "skills/${name}/${skill}") (
-          lib.filter (skill: isSkill "${skillsDir}/${name}/${skill}") (dirs "${skillsDir}/${name}")
+          lib.filter (skill: isSkill (skillsDir + "/${name}/${skill}")) (dirs (skillsDir + "/${name}"))
         )
     ) (dirs skillsDir)
   );
