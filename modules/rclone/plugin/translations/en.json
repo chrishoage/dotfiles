@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "remotes": {
+      "label": "Remotes",
+      "description": "Remote names to offer (without the trailing ':'). Empty asks 'rclone listremotes' once, which unlocks the encrypted config through 1Password."
+    }
+  }
+}

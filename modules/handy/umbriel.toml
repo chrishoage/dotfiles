@@ -1,0 +1,10 @@
+# Included by the shared umbriel config.toml.
+[keybinds]
+"Alt+R" = { action = "spawn handy --toggle-post-process", repeat = false }
+
+[[window_rule]]
+match.app_id = "^Handy$"
+match.title = "^Recording$"
+default_floating = true
+default_focused = false
+default_position = { x = 0, y = 0, anchor = "bottom" }

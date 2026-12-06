@@ -3,7 +3,6 @@
 autostart = [
   "noctalia",
   "1password --silent",
-  "/home/chris/.config/umbriel/scripts/autostart.sh",
 ]
 
 # ==============================================================================

@@ -25,5 +25,12 @@
     ../modules/scripts
     ../modules/firefox
     ../modules/apps
+    ../modules/rclone
   ];
+
+  # Empty-password Enter runs PAM, so howdy (sirius) or fprintd (dyton) unlocks.
+  xdg.configFile."noctalia/lockscreen.toml".text = ''
+    [lockscreen]
+    allow_empty_password = true
+  '';
 }

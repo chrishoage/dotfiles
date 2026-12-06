@@ -1,0 +1,33 @@
+# Rclone Mounts - type `/m` in the launcher to list rclone remotes, see which are
+# mounted, and toggle one. Mounting starts the rclone@<remote> user unit (Home
+# Manager, modules/rclone), which mounts at /media/chris/<remote>; a fresh
+# mount opens in the file manager.
+#
+# plugin_api = 24: argv-form noctalia.runAsync() is the highest capability used.
+
+id = "chris/rclone-mounts"
+name = "Rclone Mounts"
+version = "1.0.0"
+plugin_api = 24
+author = "chris"
+license = "MIT"
+icon = "cloud"
+description = "Mount and unmount rclone remotes from the launcher."
+tags = ["rclone", "storage", "mount"]
+dependencies = ["rclone", "systemctl", "systemd-escape", "findmnt"]
+
+[[launcher_provider]]
+id = "remotes"
+entry = "launcher.luau"
+# Combined with shell.launcher.provider_prefix ("/" by default) => "/m".
+prefix = "m"
+glyph = "cloud"
+include_in_global_search = false
+debounce_ms = 0
+
+[[setting]]
+key = "remotes"
+type = "string_list"
+label_key = "settings.remotes.label"
+description_key = "settings.remotes.description"
+default = []

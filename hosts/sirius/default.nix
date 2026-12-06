@@ -4,6 +4,8 @@ let
   link = path: config.dotfiles.link "hosts/sirius/${path}";
 in
 {
+  imports = [ ../../modules/handy ];
+
   home.packages = [
     (pkgs.writeShellApplication {
       name = "project";

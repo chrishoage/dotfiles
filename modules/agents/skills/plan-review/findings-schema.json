@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "required": ["findings", "verdict"],
+  "additionalProperties": false,
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["section", "what", "why", "impact", "fix", "confidence"],
+        "additionalProperties": false,
+        "properties": {
+          "section":    { "type": "string" },
+          "what":       { "type": "string" },
+          "why":        { "type": "string" },
+          "impact":     { "type": "string" },
+          "fix":        { "type": "string" },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "verdict": { "type": "string", "enum": ["approve", "needs-revision"] }
+  }
+}
