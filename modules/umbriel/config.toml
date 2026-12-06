@@ -64,6 +64,7 @@ offset_y = 5
 [input]
 [input.keyboard]
 numlock_toggle = true
+options = "compose:ralt"
 
 # Ploopy Adept: natural scroll, hold forward button (BTN_EXTRA, 276) to scroll.
 [[input.device]]
