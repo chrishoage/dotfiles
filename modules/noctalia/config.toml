@@ -91,7 +91,6 @@ enable_notification_sounds = false
 [shell]
 polkit_agent = true
 
-# Captures only copy; the Shift+Print binds in umbriel add --save-to-file.
 [shell.screenshot]
 save_to_file = false
 directory    = "~/Pictures/Screenshots"

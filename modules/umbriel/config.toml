@@ -128,14 +128,9 @@ follows_focus = true
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # --- Screenshots ---------------------------------------
-# Copy only; add Shift to also save to ~/Pictures/Screenshots.
-"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
-"Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
-"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
-"Shift+Print" = { action = "spawn noctalia msg screenshot-region --save-to-file", repeat = false }
-"Ctrl+Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen --save-to-file", repeat = false }
-"Alt+Shift+Print" = { action = "spawn noctalia msg screenshot-window --save-to-file", repeat = false }
-"Mod+Print" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
+# Confirm the region to copy or save; Shift adds the annotation UI.
+"Print" = { action = "spawn noctalia msg screenshot-region --confirm-region", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-region --confirm-region --annotate", repeat = false }
 
 # --- Close ---------------------------------------------
 "Mod+W" = { action = "window-close", repeat = false }
