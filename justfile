@@ -14,6 +14,15 @@ build *args:
 switch *args:
     {{ nh }} home switch . -c '{{ config }}' {{ args }}
 
+# Check the live desktop configs with the installed binaries. Run after a switch.
+validate:
+    #!/usr/bin/env bash
+    rc=0
+    umbriel config validate || rc=1
+    noctalia config validate || rc=1
+    ghostty +validate-config && echo "ghostty: ok" || rc=1
+    exit $rc
+
 # Build every home.
 check:
     nix flake check
