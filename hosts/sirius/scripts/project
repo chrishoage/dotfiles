@@ -6,7 +6,7 @@ out=DP-1
 ws=$(umbriel workspaces --json | jq -r --arg o "$out" '
   [.[] | select(.output == $o and .window_count == 0)] | max_by(.index) | .index')
 
-umbriel msg workspace-switch "$ws" --output "$out"
+umbriel msg workspace-switch --index "$ws" --output "$out"
 sleep 0.5
 
 # Dwindle builds the layout from the open order:

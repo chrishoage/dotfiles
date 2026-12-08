@@ -26,11 +26,11 @@ focus_at_startup = true
 # Named workspaces on the Lenovo.
 [[workspace]]
 name = "monitoring"
-output = "DP-2"
+home_output = "DP-2"
 
 [[workspace]]
 name = "music"
-output = "DP-2"
+home_output = "DP-2"
 layout.mode = "scrolling"
 
 [[window_rule]]
