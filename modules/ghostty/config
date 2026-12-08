@@ -18,6 +18,7 @@ cursor-click-to-move = true
 window-padding-x = 12
 window-padding-y = 12
 background-opacity = 1.0
+background-blur = true
 adjust-cell-height = 5%
 
 # Behavior
