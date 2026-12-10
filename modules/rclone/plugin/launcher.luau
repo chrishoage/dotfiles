@@ -5,14 +5,15 @@
 -- marks the ones mounted (findmnt, fuse.rclone), and on activation starts or
 -- stops the rclone@<remote> user unit.
 --
--- The list loads on the first `/m`, not at plugin load: listremotes decrypts
--- rclone.conf through 1Password, which is often still locked at login. It is
--- cached until "Reload remotes"; a failed load waits for a manual retry rather
--- than prompting on every keystroke. Mount state is re-read on every query.
+-- Loading is explicit: listremotes decrypts rclone.conf through 1Password, and
+-- its prompt is a toplevel the launcher (layer shell) covers. Activating the
+-- load entry closes the launcher, runs listremotes, then reopens at `/m`.
+-- Cached until reload. Mount state is re-read on every query.
 
 local PLUGIN_TITLE = "Rclone"
 local MOUNT_ROOT = "/media/chris"
 local RELOAD_ID = "reload"
+local LAUNCHER_QUERY = "/m"
 
 local remotes = {} -- array of remote names, no trailing ":"
 local mounted = {} -- set: remote name -> true
@@ -39,21 +40,27 @@ local function publish()
       }
     end
   end
-  if state == "loading" then
+  if state == "idle" then
+    items[#items + 1] = {
+      id = RELOAD_ID,
+      title = "Load remotes",
+      subtitle = "Closes the launcher to unlock 1Password",
+      glyph = "lock-open",
+    }
+  elseif state == "loading" then
     items[#items + 1] = { id = "", title = "Loading remotes…", subtitle = "Approve the 1Password prompt", glyph = "loader" }
-  end
-  if state == "failed" then
+  elseif state == "failed" then
     items[#items + 1] = {
       id = RELOAD_ID,
       title = "Couldn't list remotes",
-      subtitle = "Unlock 1Password, then Enter to retry",
+      subtitle = "Enter to retry",
       glyph = "alert-triangle",
     }
   else
     items[#items + 1] = {
       id = RELOAD_ID,
       title = "↻ Reload remotes",
-      subtitle = "Re-read the remote list",
+      subtitle = "Closes the launcher to unlock 1Password",
       glyph = "refresh",
     }
   end
@@ -77,48 +84,68 @@ local function refreshMounted(after)
   end)
 end
 
-local function loadRemotes()
+local function loadConfigured()
   local cfg = noctalia.getConfig("remotes")
-  if type(cfg) == "table" and #cfg > 0 then
-    local out = {}
-    for _, s in ipairs(cfg) do
-      if type(s) == "string" and s ~= "" then
-        out[#out + 1] = (s:gsub(":$", ""))
-      end
+  if type(cfg) ~= "table" or #cfg == 0 then
+    return false
+  end
+  local out = {}
+  for _, s in ipairs(cfg) do
+    if type(s) == "string" and s ~= "" then
+      out[#out + 1] = (s:gsub(":$", ""))
     end
-    remotes = out
-    state = "loaded"
-    publish()
-    return
   end
+  remotes = out
+  state = "loaded"
+  return true
+end
 
-  if state == "loading" then
-    return
-  end
-  state = "loading"
-  publish()
+local function reopenLauncher()
+  noctalia.runAsync({ "noctalia", "msg", "panel-open", "launcher", LAUNCHER_QUERY }, function() end)
+end
+
+local function listRemotes()
   -- Decrypting rclone.conf runs RCLONE_PASSWORD_COMMAND (1Password). A login
   -- shell picks up the Home Manager session variables.
   local started = noctalia.runAsync({ "sh", "-lc", "rclone listremotes" }, function(result)
     if result.timedOut or result.exitCode ~= 0 then
       state = "failed"
       noctalia.log("[rclone-mounts] listremotes failed: " .. tostring(result.stderr))
-      publish()
-      return
+    else
+      local out = {}
+      for line in (result.stdout or ""):gmatch("[^\n]+") do
+        out[#out + 1] = (line:gsub(":$", ""))
+      end
+      table.sort(out)
+      remotes = out
+      state = "loaded"
     end
-    local out = {}
-    for line in (result.stdout or ""):gmatch("[^\n]+") do
-      out[#out + 1] = (line:gsub(":$", ""))
-    end
-    table.sort(out)
-    remotes = out
-    state = "loaded"
     publish()
+    reopenLauncher()
   end, 60000)
   if not started then
     state = "failed"
     noctalia.log("[rclone-mounts] failed to start rclone listremotes")
     publish()
+  end
+end
+
+local function loadRemotes()
+  if state == "loading" then
+    return
+  end
+  if loadConfigured() then
+    publish()
+    return
+  end
+  state = "loading"
+  publish()
+  -- Launcher must be gone before the 1Password prompt appears.
+  local started = noctalia.runAsync({ "noctalia", "msg", "panel-close", "launcher" }, function()
+    listRemotes()
+  end)
+  if not started then
+    listRemotes()
   end
 end
 
@@ -128,7 +155,7 @@ end
 function onQuery(text)
   lastQuery = text or ""
   if state == "idle" then
-    loadRemotes() -- first /m since plugin load
+    loadConfigured()
   end
   publish()
   refreshMounted()
@@ -142,7 +169,6 @@ function onActivate(id)
     if state == "loading" then
       return
     end
-    remotes = {}
     loadRemotes()
     return
   end

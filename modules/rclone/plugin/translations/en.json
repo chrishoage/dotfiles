@@ -2,7 +2,7 @@
   "settings": {
     "remotes": {
       "label": "Remotes",
-      "description": "Remote names to offer (without the trailing ':'). Empty asks 'rclone listremotes' once, which unlocks the encrypted config through 1Password."
+      "description": "Remote names to offer (without the trailing ':'). Empty offers a load entry that hides the launcher and runs 'rclone listremotes', which unlocks the encrypted config through 1Password."
     }
   }
 }

@@ -4,6 +4,8 @@
 # mount opens in the file manager.
 #
 # plugin_api = 24: argv-form noctalia.runAsync() is the highest capability used.
+# Loading remotes closes the launcher (1Password prompt sits under it), then
+# reopens it at /m via `noctalia msg panel-open`.
 
 id = "chris/rclone-mounts"
 name = "Rclone Mounts"
@@ -14,7 +16,7 @@ license = "MIT"
 icon = "cloud"
 description = "Mount and unmount rclone remotes from the launcher."
 tags = ["rclone", "storage", "mount"]
-dependencies = ["rclone", "systemctl", "systemd-escape", "findmnt"]
+dependencies = ["noctalia", "rclone", "systemctl", "systemd-escape", "findmnt"]
 
 [[launcher_provider]]
 id = "remotes"
