@@ -112,6 +112,7 @@ transition_duration = 500
 format = "{:%-I:%M %p} • {:%a %-d}"
 tooltip_format = "{:%A, %B %-d, %Y}"
 
-# Umbriel layout icon (plugin ~/.local/share/noctalia/plugins/umbriel-layout)
+# Focused workspace layout; click opens the panel (official plugin).
 [widget.layout]
-type = "chris/umbriel-layout:layout"
+type = "noctalia/umbriel-companion:bar"
+scroll_cycles_layout = false

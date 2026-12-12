@@ -58,7 +58,3 @@ Own skills in `modules/agents/skills/<name>/SKILL.md`, subagents in `modules/age
 - gh `hosts.yml`
 - mpv `watch_later/`
 - `~/.config/rclone/rclone.conf` (encrypted by rclone, hand-managed)
-
-## noctalia plugins
-
-`dotfiles.noctalia.plugins` (id -> dir) links each local plugin and generates `noctalia/plugins.toml` with `[plugins] enabled`. It merges across modules: a consumer adds its own plugins without repeating these. Don't put `[plugins]` in `config.toml`.
