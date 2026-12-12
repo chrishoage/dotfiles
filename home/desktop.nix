@@ -26,6 +26,7 @@
     ../modules/firefox
     ../modules/apps
     ../modules/rclone
+    ../modules/luciole
   ];
 
   # Empty-password Enter runs PAM, so howdy (sirius) or fprintd (dyton) unlocks.

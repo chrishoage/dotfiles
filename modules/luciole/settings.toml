@@ -1,0 +1,7 @@
+schema_version = 1
+
+[browser]
+reduce_animations = true
+show_permanent_deletion = true
+single_click_location_edit = true
+view_mode = "list"
