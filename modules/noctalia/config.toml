@@ -91,6 +91,10 @@ enable_notification_sounds = false
 [shell]
 polkit_agent = true
 
+# Calculator only via `/calc`; otherwise it outranks apps (e.g. "1p").
+[shell.launcher.providers.calculator]
+global = false
+
 [shell.screenshot]
 save_to_file = false
 directory    = "~/Pictures/Screenshots"
