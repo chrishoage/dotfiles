@@ -5,8 +5,8 @@
 # Philosophy:
 #   - Default layout per host: local.toml [layout] mode.
 #   - Scrolling and master are still available: Mod+Shift+M cycles a workspace
-#     dwindle -> scrolling -> master, and
-#     column/scrolling binds live on the Mod+Alt layer.
+#     dwindle -> scrolling -> master. Column binds use the same Mod / Mod+Ctrl
+#     split; tabs work in scrolling and master only.
 #   - Vim-ish hjkl everywhere: Mod+Shift moves the window, Mod+Ctrl its
 #     container. The actions adapt to each layout, so one set serves all.
 #   - Shell actions go through Noctalia (`noctalia msg ...`).
@@ -142,8 +142,8 @@ follows_focus = true
 "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
 "Mod+Shift+Tab" = "window-focus-last"          # previously focused window
-"Mod+Alt+Home" = "column-focus-first"
-"Mod+Alt+End" = "column-focus-last"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
 
 # --- Window (Mod+Shift) / Container (Mod+Ctrl) --------------------------------
 # Shift+H/L swaps in dwindle and joins or leaves a column in scrolling.
@@ -158,11 +158,11 @@ follows_focus = true
 "Mod+Ctrl+L" = "column-move-right"
 
 # --- Columns / stacking ----------------------------------------------
-# Scrolling layer: Mod+Alt
-"Mod+Alt+T" = { action = "column-toggle-tabbed", repeat = false }
-"Mod+Alt+BracketRight" = "column-focus-tab-next"
-"Mod+Alt+BracketLeft" = "column-focus-tab-previous"
-"Mod+Alt+C" = "column-center"
+# Tabs: scrolling and master only
+"Mod+T" = { action = "column-toggle-tabbed", repeat = false }
+"Mod+Ctrl+BracketRight" = "column-focus-tab-next"
+"Mod+Ctrl+BracketLeft" = "column-focus-tab-previous"
+"Mod+C" = "column-center"
 
 # --- Size ---------------------------------------------------------------------
 "Mod+Shift+R" = "window-cycle-primary-extent"        # preset widths
