@@ -1,0 +1,83 @@
+# Flake Updates - bar widget counting direct flake inputs that differ between a
+# repo's local flake.lock (what is running) and its remote flake.lock on main,
+# with a details panel and, per repo, the package versions that would change.
+#
+# service -> the only entry that reads locks, fetches remote locks, runs `nix eval`
+#            and persists; publishes one snapshot on the state channel
+# widget  -> count and summary tooltip; click toggles the panel
+# panel   -> per-repo package and input changes; "Check now" posts a request
+#
+# Local files are read with readFileAsync and remote locks fetched with
+# noctalia.http; upstream input repos are never queried, nothing is built.
+# Repos are configured per machine under [plugin_settings."chris/flake-updates"].
+#
+# plugin_api = 52: clip on ui.row (declarative-compositing) is the highest
+# capability used (onResume/sleep-callbacks 48, surface_container_high 43,
+# panel-content-height 42, container-tooltip 32, direct-argv 24, readFileAsync
+# 23, string_map 6).
+
+id = "chris/flake-updates"
+name = "Flake Updates"
+version = "4.0.0"
+plugin_api = 52
+author = "chris"
+license = "MIT"
+icon = "refresh"
+description = "Count flake inputs whose local flake.lock lags the remote one, and list the package changes."
+tags = ["bar", "panel", "service", "nix", "updates", "indicator"]
+dependencies = ["nix", "nice"]
+
+[[widget]]
+id = "updates"
+entry = "widget.luau"
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[panel]]
+id = "details"
+entry = "panel.luau"
+width = 440
+height = "content"
+max_height = 760
+placement = "attached"
+position = "auto"
+open_near_click = true
+
+[[setting]]
+key = "repo_paths"
+type = "string_map"
+label_key = "settings.repo_paths.label"
+description_key = "settings.repo_paths.description"
+default = {}
+
+[[setting]]
+key = "repo_urls"
+type = "string_map"
+label_key = "settings.repo_urls.label"
+description_key = "settings.repo_urls.description"
+default = {}
+
+[[setting]]
+key = "repo_packages"
+type = "string_map"
+label_key = "settings.repo_packages.label"
+description_key = "settings.repo_packages.description"
+default = {}
+
+[[setting]]
+key = "interval_minutes"
+type = "int"
+label_key = "settings.interval_minutes.label"
+description_key = "settings.interval_minutes.description"
+default = 60
+min = 5
+max = 1440
+
+[[setting]]
+key = "ignored_inputs"
+type = "string_list"
+label_key = "settings.ignored_inputs.label"
+description_key = "settings.ignored_inputs.description"
+default = []

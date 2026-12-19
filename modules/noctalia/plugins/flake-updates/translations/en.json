@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "repo_paths": {
+      "label": "Local lock paths",
+      "description": "Repo name -> local flake.lock path (or the repo directory). Names must match the remote URL names."
+    },
+    "repo_urls": {
+      "label": "Remote lock URLs",
+      "description": "Repo name -> raw URL of flake.lock on the main branch. Each name listed here is checked."
+    },
+    "repo_packages": {
+      "label": "Package list attributes",
+      "description": "Repo name -> flake attribute holding a list of packages, e.g. nixosConfigurations.{host}.config.environment.systemPackages. {host} is the machine hostname. Repos without an entry show input changes only."
+    },
+    "interval_minutes": {
+      "label": "Check interval (minutes)",
+      "description": "How often the remote locks are fetched. A changed local lock is noticed within a minute."
+    },
+    "ignored_inputs": {
+      "label": "Ignored inputs",
+      "description": "'input' ignores that input in every repo; 'repo:input' only in that repo."
+    }
+  },
+  "error": {
+    "no_path": "No local path configured",
+    "local_read": "Cannot read local flake.lock",
+    "local_json": "Invalid local flake.lock",
+    "remote_json": "Invalid remote flake.lock",
+    "http": "HTTP {status}",
+    "request": "Request failed",
+    "timeout": "Check timed out",
+    "eval_failed": "Evaluation failed",
+    "eval_launch": "Cannot start nix",
+    "eval_ifd": "Needs import-from-derivation, which is disabled",
+    "eval_timeout": "Package evaluation takes longer than 60 s",
+    "flake_dir": "Flake path contains # or ?"
+  },
+  "tooltip": {
+    "up_to_date": "up to date",
+    "checked": "Checked",
+    "checking": "checking…",
+    "evaluating": "evaluating packages…",
+    "stale": "stale (offline)",
+    "not_configured": "No repos configured",
+    "packages_pending": "packages…",
+    "inputs": {
+      "one": "{count} input",
+      "other": "{count} inputs"
+    },
+    "packages": {
+      "one": "{count} package",
+      "other": "{count} packages"
+    }
+  },
+  "panel": {
+    "title": "Flake updates",
+    "check_now": "Check now",
+    "checking": "Checking…",
+    "evaluating": "Evaluating…",
+    "checked": "Checked {time}",
+    "checked_now": "Checked just now",
+    "checked_min": "Checked {count} min ago",
+    "checked_hour": "Checked {count} h ago",
+    "not_checked": "Not checked yet",
+    "all_up_to_date": "Everything is up to date",
+    "not_configured": "No repos configured",
+    "stale_short": "Showing last result (offline)",
+    "packages_title": "Packages · {count}",
+    "inputs_title": "Inputs · {count}",
+    "packages_pending": "Evaluating packages…",
+    "packages_retry": "Package versions pending",
+    "packages_failed": "Package check failed: {reason}",
+    "more": "+{count} more",
+    "input_added": "new input",
+    "input_removed": "removed",
+    "no_version": "?",
+    "same_day": "same day",
+    "days": {
+      "one": "{sign}{count} day",
+      "other": "{sign}{count} days"
+    }
+  },
+  "month": {
+    "1": "Jan",
+    "2": "Feb",
+    "3": "Mar",
+    "4": "Apr",
+    "5": "May",
+    "6": "Jun",
+    "7": "Jul",
+    "8": "Aug",
+    "9": "Sep",
+    "10": "Oct",
+    "11": "Nov",
+    "12": "Dec"
+  }
+}

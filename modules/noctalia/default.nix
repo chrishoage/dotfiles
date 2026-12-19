@@ -29,6 +29,7 @@ in
   config = {
     dotfiles.noctalia = {
       plugins."chris/project-launcher" = link "plugins/project-launcher";
+      plugins."chris/flake-updates" = link "plugins/flake-updates";
       sourcePlugins = [ "noctalia/umbriel-companion" ];
     };
 

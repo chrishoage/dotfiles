@@ -28,18 +28,18 @@ concave_edge_corners = false
 start  = ["launcher", "workspaces", "layout", "active_window"]
 center = ["media"]
 end    = ["clipboard", "net", "cpu", "ram", "disk", "volume", "control-center",
-          "caffeine", "clock", "tray", "notifications", "session"]
+          "caffeine", "clock", "flake-updates", "tray", "notifications", "session"]
 
 [bar.main.monitor.lenovo]   # slimmer right side
 match = "DP-2"
-end   = ["clipboard", "notifications", "control-center", "tray", "caffeine", "session"]
+end   = ["clipboard", "notifications", "control-center", "flake-updates", "tray", "caffeine", "session"]
 
 [bar.main.monitor.dyton]    # laptop panel: no center, battery
 match  = "eDP-1"
 start  = ["launcher", "workspaces", "layout", "active_window", "media"]
 center = []
 end    = ["clipboard", "net", "cpu", "ram", "disk", "volume",
-          "control-center", "caffeine", "clock", "battery", "tray", "notifications", "session"]
+          "control-center", "caffeine", "clock", "battery", "flake-updates", "tray", "notifications", "session"]
 
 [widget.workspaces]
 show_labels = true
@@ -120,3 +120,7 @@ tooltip_format = "{:%A, %B %-d, %Y}"
 [widget.layout]
 type = "noctalia/umbriel-companion:bar"
 scroll_cycles_layout = false
+
+# Flake input drift; repos are set in the plugin settings, not here.
+[widget.flake-updates]
+type = "chris/flake-updates:updates"
