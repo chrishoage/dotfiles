@@ -18,7 +18,7 @@ switch *args:
 validate:
     #!/usr/bin/env bash
     rc=0
-    umbriel config validate || rc=1
+    env -u WAYLAND_DISPLAY -u DISPLAY umbriel config validate || rc=1
     noctalia config validate || rc=1
     ghostty +validate-config && echo "ghostty: ok" || rc=1
     exit $rc
