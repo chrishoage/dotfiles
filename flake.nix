@@ -9,6 +9,8 @@
     };
     # No follows: numtide's cache holds builds for its own nixpkgs.
     llm-agents.url = "github:numtide/llm-agents.nix";
+    # No follows: sonora.cachix.org holds builds for its own nixpkgs. stable = latest cached release.
+    sonora.url = "github:sonorahq/sonora/stable";
     # Weekly prebuilt nixpkgs file index (comma, command-not-found).
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
@@ -59,7 +61,7 @@
       # For other flakes: they supply pkgs (unfree: vscode, delimitMate) and home.{username,homeDirectory,stateVersion}.
       homeManagerModules = {
         default = import ./home { inherit inputs; };
-        desktop = ./home/desktop.nix;
+        desktop = import ./home/desktop.nix { inherit inputs; };
         # Agents settings, rules, Context7 key; not in agents (infra shares that).
         workstation = ./modules/agents/workstation.nix;
         sirius = ./hosts/sirius;

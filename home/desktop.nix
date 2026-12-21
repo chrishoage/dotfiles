@@ -1,4 +1,5 @@
 # Linux homes with a graphical session; not the work laptop.
+{ inputs }:
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
@@ -24,7 +25,7 @@
     ../modules/session
     ../modules/scripts
     ../modules/firefox
-    ../modules/apps
+    (import ../modules/apps { inherit inputs; })
     ../modules/rclone
     ../modules/luciole
   ];
