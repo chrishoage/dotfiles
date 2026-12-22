@@ -27,7 +27,8 @@ jobs:
         run: nix flake update 2>&1 | tee update.log
       # Evaluates every home; builds nothing. Not `flake check --no-build`: read-only eval can't read sonora's filtered source (importTOML).
       - name: Evaluate
-        run: nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
+        run: |
+          nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
       - name: Commit and push
         run: |
           if git diff --quiet -- flake.lock; then
