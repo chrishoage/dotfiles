@@ -84,7 +84,10 @@ in
 
   config = lib.mkMerge [
     {
-      programs.claude-code.context = lib.mkBefore (builtins.readFile ./instructions.md);
+      programs.claude-code = {
+        context = lib.mkBefore (builtins.readFile ./instructions.md);
+        inherit (cfg) plugins;
+      };
 
       programs.codex = {
         context = lib.mkBefore (builtins.readFile ./instructions.md);
@@ -105,10 +108,6 @@ in
             file: lib.nameValuePair "${claudeDir}/agents/${file}" { source = link "subagents/${file}"; }
           ) agents
         ))
-        # Whole-dir link, not programs.claude-code.plugins: nix-community/home-manager#9906
-        (lib.mapAttrs' (
-          name: src: lib.nameValuePair "${claudeDir}/skills/${name}" { source = src; }
-        ) cfg.plugins)
       ];
 
       # Codex 0.172 ignores symlinked cache entries; copy.
