@@ -4,5 +4,6 @@
   "castlabs-electron"
   # License unclear upstream.
   "delimitMate"
+  "trezor-suite"
   "vscode"
 ]

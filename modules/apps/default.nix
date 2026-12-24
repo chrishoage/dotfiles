@@ -8,6 +8,7 @@
     inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default
     imv
     tidal-hifi
+    trezor-suite
     # Not programs.vscode: extensions install from VS Code, ~/.vscode stays writable.
     vscode
     wl-clipboard
