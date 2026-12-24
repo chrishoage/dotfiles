@@ -36,7 +36,13 @@
     enable = true;
     settings.mkparents = true;
   };
-  home.sessionVariables.EDITOR = "micro";
+  home.sessionVariables = {
+    EDITOR = "micro";
+    # -Q --no-vbell: no bell. -FR: git and gh only add their own when LESS is unset.
+    LESS = "-FRQ --no-vbell";
+    # systemd ignores LESS; its default is FRSXMK.
+    SYSTEMD_LESS = "-FRSXMKQ --no-vbell";
+  };
 
   # HM default starts zellij in every fish shell.
   programs.zellij = {
