@@ -45,4 +45,7 @@ in
     # Updates come with package.
     settings.check_for_update_on_startup = false;
   };
+
+  # Codex warns without bwrap on PATH; ignores its bundled copy.
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.bubblewrap ];
 }
