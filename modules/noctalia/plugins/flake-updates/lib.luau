@@ -653,11 +653,6 @@ function M.versionStatus(old, new)
   return c < 0 and "U" or (c > 0 and "D" or "C")
 end
 
--- Estimated rows a wrapped label takes, capped by its maxLines; only for sizing a scroll.
-function M.noteLines(text, perLine, maxLines)
-  return math.min(maxLines, math.max(1, math.ceil(charLen(text) / perLine)))
-end
-
 function M.monthNames(tr)
   local out = {}
   for i = 1, 12 do

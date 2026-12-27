@@ -37,15 +37,7 @@ local GAP_ROWS = 4
 local GAP_SECTIONS = 10
 local GAP_REPOS = 14
 local GAP_ROOT = 12
--- The panel grows with its content up to max_height (760); a scroll takes over when the estimated body
--- would not fit: 760 - header 40 - gap 12 - host frame 52 = 656, less 40 of slack for estimate error.
-local BODY_LIMIT = 616
-local H_REPO_HEAD = 21
-local H_SECTION_HEAD = 18
 local H_ROW = 20
-local H_LINE = 18
--- A note label next to its 16 px glyph wraps at about this many characters of 13 px text.
-local NOTE_CHARS = 46
 local NOTE_LINES = 2
 
 local snapshot = nil
@@ -71,13 +63,12 @@ local function version(v)
   return v ~= "" and v or tr("panel.no_version")
 end
 
--- Glyph plus a label of up to NOTE_LINES lines: states, notes and errors. Returns the node and its estimated height.
+-- Glyph plus a label of up to NOTE_LINES lines: states, notes and errors.
 local function note(glyphName, color, text, tooltip)
-  local node = ui.row({ gap = 8, align = "center", tooltip = tooltip }, {
+  return ui.row({ gap = 8, align = "center", tooltip = tooltip }, {
     glyph(glyphName, color, 16),
     ui.label({ text = text, fontSize = 13, color = color, maxLines = NOTE_LINES, flexGrow = 1 }),
   })
-  return node, lib.noteLines(text, NOTE_CHARS, NOTE_LINES) * H_LINE
 end
 
 local function sectionHeader(glyphName, key, count)
@@ -176,16 +167,15 @@ local function packageTable(entries)
   })
 end
 
--- A header plus rows; the estimated height comes with it.
 local function section(header, nodes)
   local kids = { header }
   for _, n in ipairs(nodes) do
     kids[#kids + 1] = n
   end
-  return ui.column({ gap = GAP_ROWS }, kids), H_SECTION_HEAD + #nodes * (H_ROW + GAP_ROWS)
+  return ui.column({ gap = GAP_ROWS }, kids)
 end
 
--- Node and estimated height, or nil when there is nothing to say about packages.
+-- Nil when there is nothing to say about packages.
 local function packagesSection(p)
   if p.status == "pending" then
     return note("loader-2", MUTED, tr("panel.packages_pending"))
@@ -202,12 +192,10 @@ local function packagesSection(p)
   end
   local shown = table.move(rows, 1, math.min(#rows, MAX_PACKAGE_ROWS), 1, {})
   local kids = { sectionHeader("package", "panel.packages_title", #rows), packageTable(shown) }
-  local height = H_SECTION_HEAD + #shown * (H_ROW + GAP_ROWS)
   if #rows > MAX_PACKAGE_ROWS then
     kids[#kids + 1] = muted(tr("panel.more", { count = #rows - MAX_PACKAGE_ROWS }))
-    height += H_ROW + GAP_ROWS
   end
-  return ui.column({ gap = GAP_ROWS }, kids), height
+  return ui.column({ gap = GAP_ROWS }, kids)
 end
 
 local function deltaText(days)
@@ -258,36 +246,28 @@ local function inputsSection(r, now, months)
   return section(sectionHeader("git-branch", "panel.inputs_title", #r.inputs), nodes)
 end
 
--- A flat section per repo: header row, then packages and inputs. Returns the node and its estimated height.
+-- A flat section per repo: header row, then packages and inputs.
 local function repoSection(name, r, now, months)
   local head = {
     glyph(lib.repoGlyph(r.url), ACCENT, 16),
     ui.label({ text = name, fontWeight = "bold", fontSize = 15, flexGrow = 1, maxLines = 1 }),
   }
   local kids = {}
-  local height = H_REPO_HEAD
-  local function add(node, h)
-    kids[#kids + 1] = node
-    height += GAP_SECTIONS + h
-  end
   if r.status == "pending" then
     head[#head + 1] = muted(tr("tooltip.checking"))
   elseif r.status == "error" then
-    add(note("alert-triangle", "error", r.reason or ""))
+    kids[#kids + 1] = note("alert-triangle", "error", r.reason or "")
   else
     if r.stale then
-      add(note("wifi-off", MUTED, tr("panel.stale_short"), r.reason))
+      kids[#kids + 1] = note("wifi-off", MUTED, tr("panel.stale_short"), r.reason)
     end
     if #r.inputs > 0 then
-      local pkgs, pkgsH = packagesSection(r.packages)
-      if pkgs ~= nil then
-        add(pkgs, pkgsH)
-      end
-      add(inputsSection(r, now, months))
+      kids[#kids + 1] = packagesSection(r.packages)
+      kids[#kids + 1] = inputsSection(r, now, months)
     end
   end
   table.insert(kids, 1, ui.row({ gap = 8, align = "center" }, head))
-  return ui.column({ gap = GAP_SECTIONS }, kids), height
+  return ui.column({ gap = GAP_SECTIONS }, kids)
 end
 
 local function visible(r)
@@ -304,29 +284,22 @@ local function emptyState(s)
   })
 end
 
--- Repos stacked flat with a thin separator between them. Without a fixed height a scroll would claim
--- the whole panel, so one is only used once the content is estimated to outgrow the panel.
+-- Repos stacked flat with a thin separator between them. The host measures a scroll at its natural height and
+-- ignores its `height` prop, so flexGrow here and on the root is what bounds it once the panel hits max_height.
 local function body(s, now, months)
   local kids = {}
-  local height = 0
   for _, name in ipairs(lib.sortedKeys(s.repos)) do
     if visible(s.repos[name]) then
       if #kids > 0 then
         kids[#kids + 1] = ui.separator({ thickness = 1, color = "outline_variant" })
-        height += GAP_REPOS + 1
       end
-      local node, h = repoSection(name, s.repos[name], now, months)
-      kids[#kids + 1] = node
-      height += (#kids > 1 and GAP_REPOS or 0) + h
+      kids[#kids + 1] = repoSection(name, s.repos[name], now, months)
     end
   end
   if #kids == 0 then
     return ui.column({}, { emptyState(s) })
   end
-  if height > BODY_LIMIT then
-    return ui.scroll({ height = math.min(height, BODY_LIMIT), gap = GAP_REPOS }, kids)
-  end
-  return ui.column({ gap = GAP_REPOS }, kids)
+  return ui.scroll({ flexGrow = 1, gap = GAP_REPOS }, kids)
 end
 
 local function checkedText(ts, now, months)
@@ -376,7 +349,7 @@ local function render()
   end
   local now = os.time()
   local months = lib.monthNames(tr)
-  panel.render(ui.column({ gap = GAP_ROOT }, {
+  panel.render(ui.column({ gap = GAP_ROOT, flexGrow = 1 }, {
     header(s, now, months),
     body(s, now, months),
   }))
