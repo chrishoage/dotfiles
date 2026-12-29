@@ -336,10 +336,45 @@ function M.isIfdError(text)
   return type(text) == "string" and text:find("allow-import-from-derivation", 1, true) ~= nil
 end
 
--- Change detection only, not security.
-function M.packageKey(localText, remoteText, attr)
-  local all = localText .. "\0" .. remoteText .. "\0" .. attr
-  return string.format("%d-%08x%08x", #all, hash(all, 65599), hash(all, 131))
+local function hashWords(text)
+  local a, b = 5381, 5381
+  local padded = text .. string.rep("\0", -#text % 4)
+  for i = 1, #padded, 4 do
+    local w = string.unpack("<I4", padded, i)
+    a = (a * 65599 + w) % 4294967296
+    b = (b * 131 + w) % 4294967296
+  end
+  return a, b
+end
+
+local function lockDigest(lock, out)
+  for _, name in ipairs(M.sortedKeys(lock.nodes)) do
+    local node = lock.nodes[name]
+    local locked = type(node.locked) == "table" and node.locked or {}
+    out[#out + 1] = name
+    out[#out + 1] = tostring(locked.rev)
+    out[#out + 1] = tostring(locked.narHash)
+    out[#out + 1] = tostring(locked.dir)
+    if type(node.inputs) == "table" then
+      for _, input in ipairs(M.sortedKeys(node.inputs)) do
+        local target = node.inputs[input]
+        out[#out + 1] = input
+        out[#out + 1] = type(target) == "table" and "/" .. table.concat(target, "/") or tostring(target)
+      end
+    end
+    out[#out + 1] = ""
+  end
+end
+
+-- Change detection only, not security. Runs inside a host callback capped at 25 ms CPU.
+function M.packageKey(localLock, remoteLock, attr)
+  local parts = {}
+  lockDigest(localLock, parts)
+  parts[#parts + 1] = "\1"
+  lockDigest(remoteLock, parts)
+  parts[#parts + 1] = attr
+  local all = table.concat(parts, "\0")
+  return string.format("%d-%08x%08x", #all, hashWords(all))
 end
 
 -- Nix prints the cause last; warnings come first and are not the failure.

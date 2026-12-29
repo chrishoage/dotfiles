@@ -9,6 +9,7 @@ local COLOR_PENDING = "primary"
 local COLOR_ERROR = "error"
 local GLYPH_PENDING = "package"
 local GLYPH_ERROR = "alert-triangle"
+local STUCK_FAILURES = 3
 
 local snapshot = nil
 
@@ -32,7 +33,7 @@ local function repoValue(r, labels)
   end
   local value = #r.inputs == 0 and noctalia.tr("tooltip.up_to_date") or lib.summary(r, labels)
   if r.stale then
-    value = value .. " · " .. noctalia.tr("tooltip.stale")
+    value = value .. " · " .. noctalia.tr("tooltip.stale", { reason = r.reason or "" })
   end
   return value
 end
@@ -69,17 +70,18 @@ local function render()
   end
 
   local count = s.totals.inputs
-  local errors, usable = 0, 0
+  local errors, usable, stuck = 0, 0, false
   for _, r in pairs(s.repos) do
     if r.status == "error" then
       errors += 1
     elseif r.status == "ok" then
       usable += 1
+      stuck = stuck or (r.stale == true and (r.failures or 0) >= STUCK_FAILURES)
     end
   end
 
-  -- Errors only take over the bar when there is nothing usable to show; otherwise the tooltip and panel carry them.
-  local failed = count == 0 and usable == 0 and errors > 0
+  -- Errors only take over the bar when there is nothing usable to show or a repo keeps failing; otherwise the tooltip and panel carry them.
+  local failed = count == 0 and (stuck or (usable == 0 and errors > 0))
   if count == 0 and not failed then
     barWidget.setVisible(false)
     return

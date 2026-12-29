@@ -40,7 +40,7 @@
     "checked": "Checked",
     "checking": "checking…",
     "evaluating": "evaluating packages…",
-    "stale": "stale (offline)",
+    "stale": "stale ({reason})",
     "not_configured": "No repos configured",
     "packages_pending": "packages…",
     "inputs": {
@@ -64,7 +64,7 @@
     "not_checked": "Not checked yet",
     "all_up_to_date": "Everything is up to date",
     "not_configured": "No repos configured",
-    "stale_short": "Showing last result (offline)",
+    "stale_short": "Showing last result",
     "packages_title": "Packages · {count}",
     "inputs_title": "Inputs · {count}",
     "packages_pending": "Evaluating packages…",

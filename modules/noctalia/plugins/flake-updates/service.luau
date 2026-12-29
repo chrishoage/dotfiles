@@ -137,7 +137,7 @@ local function persist()
       for k, v in pairs(r) do
         copy[k] = v
       end
-      copy.stale, copy.reason = nil, nil
+      copy.stale, copy.reason, copy.failures = nil, nil, nil
       out[name] = copy
     end
   end
@@ -380,9 +380,15 @@ local function applyDiff(name, cfg, retryTimeouts, retryErrors)
     r.packages = { status = "error", reason = tr("error.flake_dir"), failedAt = os.time() }
     needed = false
   end
+  local pp = prev ~= nil and prev.status == "ok" and prev.packages or nil
+  if pp ~= nil and needed then
+    r.packages.key, r.packages.timeouts = pp.key, pp.timeouts
+  end
+  -- Published before the key is computed: a callback cut off by the host's CPU budget keeps the input count.
+  repos[name] = r
+  publish()
   if needed then
-    local key = lib.packageKey(c.localText, c.remoteText, attr)
-    local pp = prev ~= nil and prev.status == "ok" and prev.packages or nil
+    local key = lib.packageKey(c.localLock, c.remoteLock, attr)
     local st = pp ~= nil and pp.key == key and pp.status or nil
     local reusable = st == "ok"
       or (st == "pending" and jobExists(name, key))
@@ -397,7 +403,6 @@ local function applyDiff(name, cfg, retryTimeouts, retryErrors)
   else
     dropWork(name)
   end
-  repos[name] = r
   pump()
 end
 
@@ -493,6 +498,7 @@ local function applyOutcome(name, cfg, outcome, retryErrors)
   if outcome.kind == "transient" and prev ~= nil and prev.status == "ok" then
     prev.stale = true
     prev.reason = outcome.reason
+    prev.failures = (prev.failures or 0) + 1
   else
     repos[name] = { status = "error", reason = outcome.reason, relock = outcome.relock }
     cache[name] = nil
@@ -583,7 +589,6 @@ function check(reason)
       if myGen ~= gen or not cur.unsettled[name] then
         return
       end
-      cur.unsettled[name] = nil
       local prev = repos[name]
       if outcome.badBody and not (prev ~= nil and prev.status == "ok") then
         outcome.kind = "error"
@@ -594,6 +599,7 @@ function check(reason)
       if applyOutcome(name, cfg, outcome, retryErrors) then
         cur.anyFresh = true
       end
+      cur.unsettled[name] = nil
       cur.remaining -= 1
       if cur.remaining == 0 then
         finishCheck(cur, cur.anyFresh)
