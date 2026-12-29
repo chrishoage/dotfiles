@@ -21,6 +21,9 @@ files = ["noctalia.toml", "handy.toml", "local.toml", "private.toml"]
 [environment]
 ELECTRON_OZONE_PLATFORM_HINT = "auto"
 
+[general]
+show_cheatsheet = false
+
 # ==============================================================================
 # Workspaces: dynamic per output. Named ones live in local.toml.
 [workspaces]
